@@ -1,50 +1,61 @@
-<section class="projects">
-    <h2>My Projects</h2>
+<!DOCTYPE html>
 
-    <a class="project-card" href="buzz-tumble-rumble.html">
-        <img src="images/buzz-title.jpg" alt="Buzz & Tumble Rumble cover image">
-        <div class="project-info">
-            <h3>Buzz & Tumble Rumble</h3>
-            <p>
-                A 2.5D game built in Unity, inspired by games like Duck Hunt,
-                that follows the story of Buzz saving his town.
-            </p>
-            <p class="progress">Progress: WIP (25% done)</p>
-        </div>
-    </a>
-
-    <a class="project-card" href="color-sync.html">
-        <img src="images/colorsync-title.jpg" alt="Color Sync cover image">
-        <div class="project-info">
-            <h3>ColorSync</h3>
-            <p>
-                A colorful game/project focused on matching, syncing, and visual coordination.
-            </p>
-            <p class="progress">Progress: 70% done</p>
-        </div>
-    </a>
-
-    <a class="project-card" href="canvas-forge.html">
-        <img src="images/canvasforge-title.jpg" alt="CanvasForge cover image">
-        <div class="project-info">
-            <h3>CanvasForge</h3>
-            <p>
-                A drawing software project focused on performance, tablet support,
-                and creative tools for artists.
-            </p>
-            <p class="progress">Progress: 90% done</p>
-        </div>
-    </a>
-
-    <a class="project-card" href="flashlight-mod.html">
-        <img src="images/flashlight-title.jpg" alt="FlashLightMod cover image">
-        <div class="project-info">
-            <h3>FlashLightMod</h3>
-            <p>
-                A Minecraft Fabric mod featuring flashlight mechanics, survival tools,
-                and immersive gameplay systems.
-            </p>
-            <p class="progress">Progress: 100% done</p>
-        </div>
-    </a>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio | Jonathan Hidalgo</title>
+<link href="style.css" rel="stylesheet"/>
+<script defer="" src="media.js"></script></head>
+<body class="">
+<main>
+<header class="intro">
+<h1>Jonathan Hidalgo</h1>
+<p class="subtitle">Game Developer</p>
+</header>
+<section class="about">
+<h2>About me</h2>
+<p>I'm a Full Sail alumni, passionate about creating video games and always down to learn something new.</p>
 </section>
+<section aria-labelledby="projects-heading">
+<h2 id="projects-heading">My Projects</h2>
+<p>Click on a project to learn more about it.</p>
+<div class="project-list">
+<a class="project-card" href="buzz-and-tumble.html" style="--accent: #d5ac73;">
+<div>
+<h3>Buzz &amp; Tumble Rumble</h3>
+<p>A 2.5D game built in Unity, inspired by games like Duck Hunt, that follows the story of Buzz as he tries to save his town.</p>
+<span class="progress-label">Progress: WIP (25% done)</span>
+<span aria-hidden="true" class="progress-track"><span class="progress-fill" style="width: 25%"></span></span></div>
+<span aria-hidden="true" class="arrow">↗</span>
+</a>
+<a class="project-card" href="color-sync.html" style="--accent: #c4adea;">
+<div>
+<h3>ColorSync</h3>
+<p>Project description coming soon.</p>
+<span class="progress-label">Progress: WIP (70% done)</span>
+<span aria-hidden="true" class="progress-track"><span class="progress-fill" style="width: 70%"></span></span></div>
+<span aria-hidden="true" class="arrow">↗</span>
+</a>
+<a class="project-card" href="canvas-forge.html" style="--accent: #9cc5dc;">
+<div>
+<h3>CanvasForge</h3>
+<p>A digital drawing application for Windows, with a focus on smooth performance even on low-end PCs.</p>
+<span class="progress-label">Progress: WIP (90% done)</span>
+<span aria-hidden="true" class="progress-track"><span class="progress-fill" style="width: 90%"></span></span></div>
+<span aria-hidden="true" class="arrow">↗</span>
+</a>
+<a class="project-card has-cover" href="flashlight-mod.html" style="--accent: #b8c99a;"><div class="card-cover" data-cover="flashlight-mod" data-name="FlashLightMod" hidden=""></div>
+<div>
+<h3>FlashLightMod</h3>
+<p>A Minecraft mod introducing custom flashlight rendering, battery management and new survival mechanics.</p>
+<span class="progress-label">Progress: Complete (100% done)</span>
+<span aria-hidden="true" class="progress-track"><span class="progress-fill" style="width: 100%"></span></span></div>
+<span aria-hidden="true" class="arrow">↗</span>
+</a>
+</div>
+</section>
+</main>
+<footer class="site-footer">Jonathan Hidalgo</footer>
+</body>
+</html>
