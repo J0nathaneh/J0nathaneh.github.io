@@ -8,7 +8,7 @@
 <style>
 @font-face {
     font-family: 'Mojangles';
-    src: url('./fonts/mojangles.otf') format('opentype');
+    src: url('./fonts/mojangles.otf?v=2') format('opentype');
     font-style: normal;
     font-weight: 400;
     font-display: swap;
@@ -17,6 +17,8 @@
 * { box-sizing: border-box; }
 :root { color-scheme: dark; --bg: #191919; --text: #e6e6e6; --muted: #b5b5b5; --line: #383838; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.65 'Mojangles', Verdana, Geneva, sans-serif; }
+/* Apply the custom face explicitly to all visible text on this page. */
+body, main, .site-footer, h1, h2, h3, p, a, span, button, dialog { font-family: 'Mojangles', Verdana, Geneva, sans-serif; }
 main, .site-footer { width: min(820px, calc(100% - 48px)); margin: 0 auto; }
 main { padding: 52px 0 45px; }
 h1 { font-size: 32px; line-height: 1.2; font-weight: 600; margin: 0 0 5px; }
@@ -126,6 +128,16 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 </main>
 <footer class="site-footer">Jonathan Hidalgo</footer>
 <script>
+// Report missing or rejected web fonts in the browser console.
+if (document.fonts) {
+    document.fonts.load('15px Mojangles', 'FlashLightMod').then(faces => {
+        if (!faces.length || faces.some(face => face.status !== 'loaded')) {
+            console.warn('Mojangles did not load. Check fonts/mojangles.otf in the published repository.');
+        } else {
+            console.info('Mojangles loaded successfully.');
+        }
+    }).catch(error => console.error('Mojangles could not load from fonts/mojangles.otf:', error));
+}
 /* Media settings: change screenshotCount to support more images, or add a YouTube ID.
    See README.txt for filenames. No libraries or server are required. */
 const mediaSettings = {
