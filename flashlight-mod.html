@@ -6,9 +6,17 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>FlashLightMod | Jonathan Hidalgo</title>
 <style>
+@font-face {
+    font-family: 'Mojangles';
+    src: url('./fonts/mojangles.otf') format('opentype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
 * { box-sizing: border-box; }
 :root { color-scheme: dark; --bg: #191919; --text: #e6e6e6; --muted: #b5b5b5; --line: #383838; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.65 Verdana, Geneva, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.65 'Mojangles', Verdana, Geneva, sans-serif; }
 main, .site-footer { width: min(820px, calc(100% - 48px)); margin: 0 auto; }
 main { padding: 52px 0 45px; }
 h1 { font-size: 32px; line-height: 1.2; font-weight: 600; margin: 0 0 5px; }
@@ -59,8 +67,8 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 .cover-media .media-placeholder { color: var(--accent); font-size: clamp(22px, 4vw, 38px); font-weight: 600; }
 .cover-media img { max-height: 520px; object-fit: contain; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.gallery button { display: block; width: 100%; padding: 0; background: #141414; border: 1px solid var(--line); cursor: zoom-in; }
-.gallery button:hover, .gallery button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gallery button, .gallery-link { display: block; width: 100%; padding: 0; background: #141414; border: 1px solid var(--line); cursor: zoom-in; }
+.gallery button:hover, .gallery button:focus-visible, .gallery-link:hover, .gallery-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .gallery img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: contain; }
 .gallery-empty { font-size: 14px; }
 .video-area { margin: 0 0 18px; }
@@ -86,7 +94,7 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 <p>A Minecraft mod introducing custom flashlight rendering, battery management and new blocks/mechanics.</p>
 <div class="project-meta"><span>Java · Fabric · Minecraft 1.20.1</span><span>Progress: Complete (100% done)</span></div>
 </header>
-<figure class="screenshot cover-media" data-cover="flashlight-mod" data-name="FlashLightMod" hidden=""></figure>
+<figure class="screenshot cover-media" data-cover="flashlight-mod" data-name="FlashLightMod" hidden></figure>
 <section class="detail-section">
 <h2>About the project</h2>
 <p>FlashLightMod adds a bunch of tools, items, and mechanics for Minecraft, the mod was made by me for an event I planned with my friends, in which one of us would be selected as "The Killer", one as the "Security Guard", and the rest as "Survivors". I decided to go the extra mile and make a mod to add certain features to make the game more atmospheric as well as to facilitate certain things.</p>
@@ -105,7 +113,6 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 <div class="video-area" hidden=""></div>
 <div class="gallery"></div>
 <p class="gallery-empty">Footage and screenshots coming soon.</p>
-<noscript><p>Enable JavaScript to view the media gallery.</p></noscript>
 </section><nav aria-label="Other projects" class="project-nav">
 <a href="canvas-forge.html">← CanvasForge</a>
 <a href="buzz-and-tumble.html">Buzz &amp; Tumble Rumble →</a>
@@ -118,9 +125,9 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 const mediaSettings = {
     'flashlight-mod':  { screenshotCount: 12, youtube: '' }
 };
-const extensions = ['jpg', 'png', 'webp', 'jpeg'];
+const extensions = ['jpeg', 'jpg', 'png', 'webp', 'JPEG', 'JPG', 'PNG', 'WEBP'];
 
-// Try common file extensions so that PNG and JPG uploads both work.
+// Try JPEG, JPG, PNG and WebP, including uppercase extensions.
 async function findImage(base, description) {
     for (const extension of extensions) {
         const img = new Image();
