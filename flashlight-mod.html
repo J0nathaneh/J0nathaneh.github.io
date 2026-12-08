@@ -94,7 +94,9 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 <p>A Minecraft mod introducing custom flashlight rendering, battery management and new blocks/mechanics.</p>
 <div class="project-meta"><span>Java · Fabric · Minecraft 1.20.1</span><span>Progress: Complete (100% done)</span></div>
 </header>
-<figure class="screenshot cover-media" data-cover="flashlight-mod" data-name="FlashLightMod" hidden></figure>
+<figure class="screenshot cover-media" data-cover="flashlight-mod" data-name="FlashLightMod">
+    <img src="images/flashlight-mod.jpeg" alt="FlashLightMod title artwork">
+</figure>
 <section class="detail-section">
 <h2>About the project</h2>
 <p>FlashLightMod adds a bunch of tools, items, and mechanics for Minecraft, the mod was made by me for an event I planned with my friends, in which one of us would be selected as "The Killer", one as the "Security Guard", and the rest as "Survivors". I decided to go the extra mile and make a mod to add certain features to make the game more atmospheric as well as to facilitate certain things.</p>
@@ -111,8 +113,12 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 <section aria-labelledby="media-heading" class="detail-section" data-gallery="flashlight-mod">
 <h2 id="media-heading">Gameplay Footage &amp; Screenshots</h2>
 <div class="video-area" hidden=""></div>
-<div class="gallery"></div>
-<p class="gallery-empty">Footage and screenshots coming soon.</p>
+<div class="gallery">
+    <a class="gallery-link" href="images/flashlight-mod-1.jpeg" data-first-screenshot>
+        <img src="images/flashlight-mod-1.jpeg" alt="FlashLightMod gameplay screenshot 1">
+    </a>
+</div>
+<p class="gallery-empty" hidden>Footage and screenshots coming soon.</p>
 </section><nav aria-label="Other projects" class="project-nav">
 <a href="canvas-forge.html">← CanvasForge</a>
 <a href="buzz-and-tumble.html">Buzz &amp; Tumble Rumble →</a>
@@ -142,12 +148,22 @@ async function findImage(base, description) {
     return null;
 }
 
+// Use the real JPEGs already in the HTML, with other formats as a fallback.
+async function loadExistingImage(img, base) {
+    const loaded = img.complete ? img.naturalWidth > 0 : await new Promise(resolve => {
+        img.addEventListener('load', () => resolve(true), {once:true});
+        img.addEventListener('error', () => resolve(false), {once:true});
+    });
+    return loaded ? img : await findImage(base, img.alt);
+}
+
 document.querySelectorAll('[data-cover]').forEach(async element => {
-    const img = await findImage(element.dataset.cover, `${element.dataset.name} cover`);
+    const img = await loadExistingImage(element.querySelector('img'), element.dataset.cover);
     if (img) {
         element.replaceChildren(img);
         element.hidden = false;
-        element.closest('.project-card')?.classList.add('cover-loaded');
+    } else {
+        element.hidden = true;
     }
 });
 
@@ -174,8 +190,22 @@ document.querySelectorAll('[data-gallery]').forEach(section => {
     const empty = section.querySelector('.gallery-empty');
     const name = document.querySelector('h1').textContent;
     const showMedia = () => { empty.hidden = true; };
+    const updateEmpty = () => {
+        empty.hidden = !videoArea.hidden || !!grid.querySelector('a:not([hidden]), button:not([hidden])');
+    };
+    const first = grid.querySelector('[data-first-screenshot]');
+    if (first) {
+        loadExistingImage(first.querySelector('img'), `${slug}-1`).then(img => {
+            if (!img) { first.remove(); updateEmpty(); return; }
+            first.replaceChildren(img);
+            first.href = img.src;
+            first.setAttribute('aria-label', `Enlarge ${img.alt}`);
+            first.addEventListener('click', event => { event.preventDefault(); openImage(img); });
+            showMedia();
+        });
+    }
     // Keep gallery order stable, even if some files load faster than others.
-    const slots = Array.from({length: settings.screenshotCount}, () => {
+    const slots = Array.from({length: settings.screenshotCount - 1}, () => {
         const slot = document.createElement('button');
         slot.type = 'button';
         slot.hidden = true;
@@ -183,8 +213,8 @@ document.querySelectorAll('[data-gallery]').forEach(section => {
         return slot;
     });
     slots.forEach(async (slot, i) => {
-        const img = await findImage(`${slug}-${i + 1}`, `${name} screenshot ${i + 1}`);
-        if (!img) { slot.remove(); return; }
+        const img = await findImage(`${slug}-${i + 2}`, `${name} screenshot ${i + 2}`);
+        if (!img) { slot.remove(); updateEmpty(); return; }
         slot.append(img);
         slot.setAttribute('aria-label', `Enlarge ${img.alt}`);
         slot.addEventListener('click', () => openImage(img));
@@ -212,7 +242,7 @@ document.querySelectorAll('[data-gallery]').forEach(section => {
             videoArea.hidden = false;
             showMedia();
         }, {once:true});
-        video.addEventListener('error', () => { video.remove(); videoArea.hidden = true; }, {once:true});
+        video.addEventListener('error', () => { video.remove(); videoArea.hidden = true; updateEmpty(); }, {once:true});
         videoArea.append(video);
         video.src = `videos/${slug}-gameplay.mp4`;
     }
