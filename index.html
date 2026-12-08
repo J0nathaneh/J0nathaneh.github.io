@@ -1,1 +1,232 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portfolio | Jonathan Hidalgo</title>
+<style>
+* { box-sizing: border-box; }
+:root { color-scheme: dark; --bg: #191919; --text: #e6e6e6; --muted: #b5b5b5; --line: #383838; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.65 Verdana, Geneva, sans-serif; }
+main, .site-footer { width: min(820px, calc(100% - 48px)); margin: 0 auto; }
+main { padding: 52px 0 45px; }
+h1 { font-size: 32px; line-height: 1.2; font-weight: 600; margin: 0 0 5px; }
+h2 { font-size: 20px; margin: 0 0 10px; font-weight: 600; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+p { margin: 0 0 12px; color: var(--muted); }
+a { color: #a7c5df; text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.subtitle { color: #aaa; margin: 0; }
+.intro { padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+.about { margin: 28px 0 35px; }
+.project-list { display: grid; gap: 12px; margin-top: 17px; }
+.project-card { display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: 6px 15px; text-decoration: none; color: var(--text); padding: 19px 21px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: #202020; border-radius: 3px; transition: background .16s, border-color .16s; }
+.project-card:hover { background: #2a2a2a; border-color: var(--accent); }
+.project-card h3 { color: var(--accent); }
+.project-card p { font-size: 14px; margin: 0 0 9px; }
+.project-card .arrow { align-self: start; justify-self: end; color: #aaa; font-size: 19px; }
+.progress-label { font-size: 12px; color: #b7b7b7; }
+.progress-track { display: block; height: 4px; max-width: 180px; margin-top: 8px; background: #3b3b3b; border-radius: 3px; overflow: hidden; }
+.progress-fill { display: block; height: 100%; background: var(--accent); }
+.site-footer { border-top: 1px solid var(--line); padding: 17px 0 30px; font-size: 12px; color: #aaa; }
+.back { display: inline-block; margin-bottom: 27px; font-size: 13px; }
+.detail { --accent: #ddd; }
+.project-hero { border-top: 3px solid var(--accent); background: var(--panel); padding: 32px 26px 25px; }
+.project-hero h1 { color: var(--accent); font-size: clamp(30px, 5vw, 44px); margin: 5px 0 14px; }
+.project-hero p { color: #ddd; max-width: 640px; }
+.project-type { font-size: 12px; color: var(--accent); margin: 0; }
+.screenshot { margin: 20px 0 30px; border: 1px solid var(--line); background: #202020; position: relative; }
+.screenshot img { display: block; width: 100%; height: auto; }
+.screenshot img[hidden] { display: none; }
+.media-placeholder { min-height: 210px; aspect-ratio: 16/7; display: grid; place-content: center; text-align: center; padding: 20px; color: #aaa; font-size: 13px; }
+.media-placeholder[hidden] { display: none; }
+.detail-section { margin: 30px 0; }
+.feature { padding: 15px 0; border-top: 1px solid var(--line); }
+.feature h3 { color: var(--accent); font-size: 15px; }
+.feature p { margin: 0; }
+.project-meta { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 18px; font-size: 12px; color: #ddd; }
+.project-nav { display: flex; gap: 20px; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 19px; margin-top: 38px; font-size: 13px; }
+@media(max-width: 550px) { main,.site-footer { width: calc(100% - 32px); } main { padding-top: 30px; } h1 { font-size: 29px; } .project-card { padding: 15px; } .project-hero { padding: 23px 19px; } }
+@media(prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Cover images and project galleries */
+[hidden] { display: none !important; }
+.project-card.has-cover.cover-loaded { grid-template-columns: 180px minmax(0, 1fr) 20px; align-items: center; }
+.card-cover { width: 100%; aspect-ratio: 16/10; background: #181818; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+.card-cover .media-placeholder { min-height: 0; aspect-ratio: auto; font-size: 15px; font-weight: 600; color: var(--accent); padding: 12px; }
+.card-cover img { width: 100%; height: 100%; object-fit: contain; }
+.cover-media .media-placeholder { color: var(--accent); font-size: clamp(22px, 4vw, 38px); font-weight: 600; }
+.cover-media img { max-height: 520px; object-fit: contain; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gallery button { display: block; width: 100%; padding: 0; background: #141414; border: 1px solid var(--line); cursor: zoom-in; }
+.gallery button:hover, .gallery button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gallery img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: contain; }
+.gallery-empty { font-size: 14px; }
+.video-area { margin: 0 0 18px; }
+.video-area video, .video-area iframe { display: block; width: 100%; aspect-ratio: 16/9; background: #111; border: 1px solid var(--line); }
+.media-viewer { width: min(1200px, 94vw); max-width: 94vw; padding: 12px; background: #181818; color: #eee; border: 1px solid #555; }
+.media-viewer::backdrop { background: rgba(0,0,0,.88); }
+.media-viewer img { display: block; max-width: 100%; max-height: 76vh; margin: 10px auto 0; object-fit: contain; }
+.media-viewer button { display: block; margin-left: auto; padding: 7px 12px; font: inherit; background: #333; color: #fff; border: 1px solid #666; cursor: pointer; }
+@media(max-width: 600px) {
+  .project-card.has-cover.cover-loaded { grid-template-columns: minmax(0,1fr) 20px; }
+  .card-cover { grid-column: 1 / -1; max-height: 210px; aspect-ratio: 16/9; }
+  .gallery { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body class="">
+<main>
+<header class="intro">
+<h1>Jonathan Hidalgo</h1>
+<p class="subtitle">Game Developer</p>
+</header>
+<section class="about">
+<h2>About me</h2>
+<p>I'm a Full Sail alumni, passionate about creating video games and always down to learn something new.</p>
+</section>
+<section aria-labelledby="projects-heading">
+<h2 id="projects-heading">My Projects</h2>
+<p>Click on a project to learn more about it.</p>
+<div class="project-list">
+<a class="project-card" href="buzz-and-tumble.html" style="--accent: #d5ac73;">
+<div>
+<h3>Buzz &amp; Tumble Rumble</h3>
+<p>A 2.5D game built in Unity, inspired by games like Duck Hunt, that follows the story of Buzz as he tries to save his town.</p>
+<span class="progress-label">Progress: WIP (25% done)</span>
+<span aria-hidden="true" class="progress-track"><span class="progress-fill" style="width: 25%"></span></span></div>
+<span aria-hidden="true" class="arrow">↗</span>
+</a>
+<a class="project-card" href="color-sync.html" style="--accent: #c4adea;">
+<div>
+<h3>ColorSync</h3>
+<p>Project description coming soon.</p>
+<span class="progress-label">Progress: WIP (70% done)</span>
+<span aria-hidden="true" class="progress-track"><span class="progress-fill" style="width: 70%"></span></span></div>
+<span aria-hidden="true" class="arrow">↗</span>
+</a>
+<a class="project-card" href="canvas-forge.html" style="--accent: #9cc5dc;">
+<div>
+<h3>CanvasForge</h3>
+<p>A digital drawing application for Windows, with a focus on smooth performance even on low-end PCs.</p>
+<span class="progress-label">Progress: WIP (90% done)</span>
+<span aria-hidden="true" class="progress-track"><span class="progress-fill" style="width: 90%"></span></span></div>
+<span aria-hidden="true" class="arrow">↗</span>
+</a>
+<a class="project-card has-cover" href="flashlight-mod.html" style="--accent: #b8c99a;"><div class="card-cover" data-cover="flashlight-mod" data-name="FlashLightMod" hidden=""></div>
+<div>
+<h3>FlashLightMod</h3>
+<p>A Minecraft mod introducing custom flashlight rendering, battery management and new survival mechanics.</p>
+<span class="progress-label">Progress: Complete (100% done)</span>
+<span aria-hidden="true" class="progress-track"><span class="progress-fill" style="width: 100%"></span></span></div>
+<span aria-hidden="true" class="arrow">↗</span>
+</a>
+</div>
+</section>
+</main>
+<footer class="site-footer">Jonathan Hidalgo</footer>
+<script>
+/* Media settings: change screenshotCount to support more images, or add a YouTube ID.
+   See README.txt for filenames. No libraries or server are required. */
+const mediaSettings = {
+    'flashlight-mod':  { screenshotCount: 12, youtube: '' }
+};
+const extensions = ['jpg', 'png', 'webp', 'jpeg'];
+
+// Try common file extensions so that PNG and JPG uploads both work.
+async function findImage(base, description) {
+    for (const extension of extensions) {
+        const img = new Image();
+        img.alt = description;
+        const loaded = await new Promise(resolve => {
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(false);
+            img.src = `images/${base}.${extension}`;
+        });
+        if (loaded) return img;
+    }
+    return null;
+}
+
+document.querySelectorAll('[data-cover]').forEach(async element => {
+    const img = await findImage(element.dataset.cover, `${element.dataset.name} cover`);
+    if (img) {
+        element.replaceChildren(img);
+        element.hidden = false;
+        element.closest('.project-card')?.classList.add('cover-loaded');
+    }
+});
+
+function openImage(img) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'media-viewer';
+    dialog.setAttribute('aria-label', img.alt);
+    const close = document.createElement('button');
+    close.textContent = 'Close ×';
+    close.addEventListener('click', () => dialog.close());
+    dialog.append(close, img.cloneNode());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => dialog.remove());
+    document.body.append(dialog);
+    dialog.showModal();
+}
+
+document.querySelectorAll('[data-gallery]').forEach(section => {
+    const slug = section.dataset.gallery;
+    const settings = mediaSettings[slug];
+    if (!settings) return;
+    const grid = section.querySelector('.gallery');
+    const videoArea = section.querySelector('.video-area');
+    const empty = section.querySelector('.gallery-empty');
+    const name = document.querySelector('h1').textContent;
+    const showMedia = () => { empty.hidden = true; };
+    // Keep gallery order stable, even if some files load faster than others.
+    const slots = Array.from({length: settings.screenshotCount}, () => {
+        const slot = document.createElement('button');
+        slot.type = 'button';
+        slot.hidden = true;
+        grid.append(slot);
+        return slot;
+    });
+    slots.forEach(async (slot, i) => {
+        const img = await findImage(`${slug}-${i + 1}`, `${name} screenshot ${i + 1}`);
+        if (!img) { slot.remove(); return; }
+        slot.append(img);
+        slot.setAttribute('aria-label', `Enlarge ${img.alt}`);
+        slot.addEventListener('click', () => openImage(img));
+        slot.hidden = false;
+        showMedia();
+    });
+    // Optional YouTube embed; otherwise automatically show an uploaded MP4.
+    if (/^[A-Za-z0-9_-]{11}$/.test(settings.youtube)) {
+        const frame = document.createElement('iframe');
+        frame.src = `https://www.youtube-nocookie.com/embed/${settings.youtube}`;
+        frame.title = `${name} demonstration`;
+        frame.loading = 'lazy';
+        frame.allowFullscreen = true;
+        frame.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
+        videoArea.append(frame);
+        videoArea.hidden = false;
+        showMedia();
+    } else {
+        const video = document.createElement('video');
+        video.controls = true;
+        video.preload = 'metadata';
+        video.playsInline = true;
+        video.setAttribute('aria-label', `${name} demonstration`);
+        video.addEventListener('loadedmetadata', () => {
+            videoArea.hidden = false;
+            showMedia();
+        }, {once:true});
+        video.addEventListener('error', () => { video.remove(); videoArea.hidden = true; }, {once:true});
+        videoArea.append(video);
+        video.src = `videos/${slug}-gameplay.mp4`;
+    }
+});
+
+</script>
+</body>
+</html>
 
