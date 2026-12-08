@@ -3,208 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Jonathan Hidalgo's game development and software portfolio.">
-  <title>Jonathan Hidalgo | Portfolio</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #191a1b;
-      --text: #e9e7e2;
-      --muted: #aaa9a4;
-      --line: #ffffff20;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.65 Verdana, Geneva, sans-serif; }
-    a { color: inherit; }
-    a:focus-visible { outline: 2px solid #f0cc8d; outline-offset: 5px; }
-    .wrap { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
-    .site-header { border-bottom: 1px solid var(--line); }
-    .header-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { font-weight: bold; text-decoration: none; font-size: 14px; }
-    nav { display: flex; gap: 26px; font-size: 13px; }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--text); }
-    .intro { padding: 78px 0 58px; display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 36px; }
-    .intro h1 { font: normal clamp(34px, 5vw, 56px)/1.08 Georgia, 'Times New Roman', serif; letter-spacing: -1.8px; margin: 0 0 8px; }
-    .role { color: #c9ae81; margin: 0; font-size: 14px; }
-    .intro .bio { color: var(--muted); max-width: 440px; margin: 0; font-size: 14px; }
-    .section-heading { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--line); padding: 20px 0 16px; gap: 16px; }
-    .section-heading h2 { font-size: 17px; font-weight: normal; margin: 0; }
-    .section-heading span { font: 12px Consolas, monospace; color: var(--muted); }
-    .project-index { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 26px; }
-    .project-index a { background: var(--bg); color: #d3d1cb; padding: 13px 12px; text-decoration: none; font-size: 12px; display: flex; gap: 8px; align-items: baseline; }
-    .project-index a span { font: 11px Consolas, monospace; color: var(--muted); }
-    .project-index a:hover { background: #2b2b2b; color: white; }
-    .project { --accent: #e4ba84; --panel: #30231d; --ink: #f6ead9; margin-bottom: 26px; display: grid; grid-template-columns: 1.65fr 1fr; min-height: 350px; background: var(--panel); color: var(--ink); border: 1px solid #ffffff15; scroll-margin-top: 20px; overflow: hidden; }
-    .project.reverse { grid-template-columns: 1fr 1.65fr; }
-    .project.reverse .media { order: 2; }
-    .project.reverse .details { order: 1; }
-    .media { position: relative; display: grid; place-items: center; min-width: 0; min-height: 350px; background: #171717; isolation: isolate; overflow: hidden; }
-    .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: 1; display: none; }
-    .media.has-image img { display: block; }
-    .media.has-image .placeholder { visibility: hidden; }
-    .placeholder { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 32px; overflow: hidden; color: var(--accent); }
-    .placeholder::before { content: ''; position: absolute; inset: 15px; border: 1px solid currentColor; opacity: .25; pointer-events: none; }
-    .placeholder small { display: block; font: 11px/1.5 Consolas, monospace; letter-spacing: 2px; text-transform: uppercase; opacity: .8; margin-top: 18px; }
-    .placeholder strong { font-size: clamp(26px, 4vw, 54px); line-height: 1.02; position: relative; }
-    .placeholder .sample { font: 10px Consolas, monospace; position: absolute; bottom: 26px; left: 28px; opacity: .8; }
-    .details { padding: 34px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-width: 0; }
-    .project-no { font: 11px Consolas, monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
-    .details h3 { font-size: clamp(23px, 2.7vw, 34px); letter-spacing: -.9px; line-height: 1.2; margin: 0 0 15px; }
-    .details p { margin: 0 0 18px; color: var(--ink); opacity: .88; font-size: 14px; }
-    .details .project-note { font-size: 12px; opacity: .7; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
-    .tags span { border: 1px solid currentColor; color: var(--accent); padding: 3px 8px; font-size: 10px; }
-    .project-link { margin-top: 22px; color: var(--accent); font-size: 13px; text-underline-offset: 5px; }
-    /* Each project has its own palette. */
-    .buzz .placeholder { background: #68432d; }
-    .buzz .placeholder strong { font-family: Georgia, serif; font-weight: bold; text-transform: uppercase; letter-spacing: -2px; transform: rotate(-5deg); text-shadow: 3px 4px #3d291e; }
-    .color { --accent: #d9c8ff; --panel: #342e43; --ink: #f2edf9; }
-    .color .placeholder { background: #242437; }
-    .color .placeholder strong { font-family: Verdana, sans-serif; letter-spacing: -3px; }
-    .color .swatches { display: flex; justify-content: center; gap: 9px; margin: 0 auto 24px; }
-    .color .swatches i { width: 34px; height: 34px; display: block; transform: rotate(12deg); background: #ec849a; }
-    .color .swatches i:nth-child(2) { background: #f1c86e; transform: rotate(-9deg); }
-    .color .swatches i:nth-child(3) { background: #8bc7c0; transform: rotate(9deg); }
-    .color .swatches i:nth-child(4) { background: #aa9be0; transform: rotate(-12deg); }
-    .canvas { --accent: #b9d5e1; --panel: #26343d; --ink: #e6eef2; }
-    .canvas .placeholder { background: #17252f; }
-    .canvas .placeholder strong { font: italic normal clamp(34px, 5vw, 62px)/1 Georgia, serif; }
-    .canvas .stroke { display: block; width: min(180px, 65%); height: 12px; margin: 17px auto 0; background: #a4c7da; transform: rotate(-6deg) skewX(-25deg); }
-    .flashlight { --accent: #d4d8a7; --panel: #292e23; --ink: #e8ebdd; }
-    .flashlight .placeholder { background: radial-gradient(ellipse at 50% 50%, #3a4431 0%, #151c16 55%, #101410 85%); }
-    .flashlight .placeholder strong { font-family: Consolas, monospace; letter-spacing: -3px; }
-    .about { border-top: 1px solid var(--line); margin-top: 48px; padding: 25px 0 45px; max-width: 100%; }
-    .about h2 { font-size: 18px; font-weight: normal; margin: 0 0 12px; }
-    .about p { max-width: 670px; color: var(--muted); font-size: 14px; }
-    footer { border-top: 1px solid var(--line); }
-    .footer-inner { padding: 22px 0 35px; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); gap: 15px; }
-    @media (max-width: 760px) {
-      .wrap { width: calc(100% - 32px); }
-      .intro { grid-template-columns: 1fr; gap: 18px; padding: 48px 0 38px; }
-      .project-index { grid-template-columns: repeat(2, 1fr); }
-      .project, .project.reverse { grid-template-columns: 1fr; min-height: 0; }
-      .project.reverse .media, .project.reverse .details { order: initial; }
-      .media { min-height: 0; aspect-ratio: 16 / 10; }
-      .details { padding: 25px; }
-      nav { gap: 15px; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+  <title>Portfolio | Jonathan Hidalgo</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body id="top">
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top">Jonathan Hidalgo</a>
-      <nav aria-label="Main navigation">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <!-- Add your resume link here when ready. -->
-      </nav>
-    </div>
+<body class="">
+<main>
+  <header class="intro">
+    <h1>Jonathan Hidalgo</h1>
+    <p class="subtitle">Game Developer</p>
   </header>
-  <main class="wrap">
-    <section class="intro" aria-labelledby="name">
-      <div>
-        <h1 id="name">Jonathan Hidalgo</h1>
-        <p class="role">Game Developer</p>
-      </div>
-      <p class="bio">I'm a Full Sail alumnus, passionate about creating video games and always down to learn something new.</p>
-    </section>
-    <section id="projects" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <h2 id="projects-title">My Projects</h2>
-        <span>01 — 04</span>
-      </div>
-      <div class="project-index" aria-label="Jump to a project">
-        <a href="#buzz"><span>01</span> Buzz &amp; Tumble Rumble</a>
-        <a href="#color-sync"><span>02</span> Color Sync</a>
-        <a href="#canvas-forge"><span>03</span> Canvas Forge</a>
-        <a href="#flashlight"><span>04</span> FlashLightMod</a>
-      </div>
-      <article class="project buzz" id="buzz">
-        <div class="media">
-          <div class="placeholder" aria-hidden="true">
-            <strong>Buzz &amp;<br>Tumble Rumble</strong><small>Game development</small><span class="sample">Screenshot coming soon</span>
-          </div>
-          <img data-src="images/buzz-and-tumble.jpg" alt="Buzz &amp; Tumble Rumble gameplay">
-        </div>
-        <div class="details">
-          <span class="project-no">01 / Game</span>
+  <section class="about">
+    <h2>About me</h2>
+    <p>I'm a Full Sail alumni, passionate about creating video games and always down to learn something new.</p>
+  </section>
+  <section aria-labelledby="projects-heading">
+    <h2 id="projects-heading">My Projects</h2>
+    <p>Click on a project to learn more about it.</p>
+    <div class="project-list">
+      <a class="project-card" href="buzz-and-tumble.html" style="--accent: #d5ac73;">
+        <div>
           <h3>Buzz &amp; Tumble Rumble</h3>
-          <p>A 2.5D western action game built in Unity, featuring revolver combat, dodge rolls, enemy encounters and a playable tutorial.</p>
-          <div class="tags"><span>Unity</span><span>C#</span><span>Gameplay</span></div>
-          <!-- Example: <a class="project-link" href="YOUR-LINK">View project &rarr;</a> -->
+          <p>A 2.5D game built in Unity, inspired by games like Duck Hunt, that follows the story of Buzz as he tries to save his town.</p>
+          <span class="progress-label">Progress: WIP (50% done)</span><span class="progress-track" aria-hidden="true"><span class="progress-fill" style="width: 50%"></span></span>
         </div>
-      </article>
-      <article class="project color reverse" id="color-sync">
-        <div class="media">
-          <div class="placeholder" aria-hidden="true">
-            <div class="swatches"><i></i><i></i><i></i><i></i></div>
-            <strong>Color Sync</strong><span class="sample">Screenshot coming soon</span>
-          </div>
-          <img data-src="images/color-sync.jpg" alt="Color Sync project screenshot">
-        </div>
-        <div class="details">
-          <span class="project-no">02 / Project</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="project-card" href="color-sync.html" style="--accent: #c4adea;">
+        <div>
           <h3>Color Sync</h3>
-          <!-- Replace this with a short description and your contributions. -->
-          <p>More about this project coming soon.</p>
-          <!-- Add the engine, languages and project link when ready. -->
+          <p>Project description coming soon.</p>
+          <span class="progress-label">Progress: Not specified</span>
         </div>
-      </article>
-      <article class="project canvas" id="canvas-forge">
-        <div class="media">
-          <div class="placeholder" aria-hidden="true">
-            <strong>Canvas Forge</strong><span class="stroke"></span><small>Digital drawing software</small><span class="sample">Screenshot coming soon</span>
-          </div>
-          <img data-src="images/canvas-forge.jpg" alt="Canvas Forge drawing application">
-        </div>
-        <div class="details">
-          <span class="project-no">03 / Software</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="project-card" href="canvas-forge.html" style="--accent: #9cc5dc;">
+        <div>
           <h3>Canvas Forge</h3>
-          <p>A Windows drawing application with brushes, layers, tablet pressure support and symmetry tools, designed with performance on low-end PCs in mind.</p>
-          <div class="tags"><span>Windows</span><span>Drawing tools</span><span>Optimization</span></div>
-          <!-- Add your download or source link here. -->
+          <p>A digital drawing application for Windows, with a focus on smooth performance even on low-end PCs.</p>
+          <span class="progress-label">Progress: Not specified</span>
         </div>
-      </article>
-      <article class="project flashlight reverse" id="flashlight">
-        <div class="media">
-          <div class="placeholder" aria-hidden="true">
-            <strong>FlashLightMod</strong><small>Minecraft / Fabric</small><span class="sample">Screenshot coming soon</span>
-          </div>
-          <img data-src="images/flashlight-mod.jpg" alt="FlashLightMod lighting in Minecraft">
-        </div>
-        <div class="details">
-          <span class="project-no">04 / Minecraft Mod</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="project-card" href="flashlight-mod.html" style="--accent: #b8c99a;">
+        <div>
           <h3>FlashLightMod</h3>
-          <p>A Minecraft Fabric mod that introduces flashlight beams, battery management and survival mechanics, along with custom items and blocks.</p>
-          <div class="tags"><span>Java</span><span>Fabric</span><span>Minecraft 1.20.1</span></div>
-          <!-- Add your mod download or source link here. -->
+          <p>A Minecraft mod introducing custom flashlight rendering, battery management and new survival mechanics.</p>
+          <span class="progress-label">Progress: Not specified</span>
         </div>
-      </article>
-    </section>
-    <section class="about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">About Me</h2>
-      <p>I enjoy working on gameplay systems, experimenting with new ideas and building tools. Most of my projects are games or things I wanted to make for myself.</p>
-      <!-- Add your contact information, GitHub or LinkedIn here. -->
-    </section>
-  </main>
-  <footer>
-    <div class="wrap footer-inner"><span>Jonathan Hidalgo</span><a href="#top">Back to top &uarr;</a></div>
-  </footer>
-  <script>
-    // Keep the title artwork visible until a real screenshot has loaded.
-    document.querySelectorAll('img[data-src]').forEach(function (img) {
-      img.addEventListener('load', function () {
-        img.closest('.media').classList.add('has-image');
-      });
-      img.addEventListener('error', function () {
-        img.closest('.media').classList.remove('has-image');
-      });
-      img.src = img.dataset.src;
-    });
-  </script>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">Jonathan Hidalgo</footer>
 </body>
 </html>
