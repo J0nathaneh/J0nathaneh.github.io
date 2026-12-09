@@ -1,1 +1,286 @@
 
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FlashLightMod | Jonathan Hidalgo</title>
+<style>
+@font-face {
+    font-family: 'Mojangles';
+    src: url('./fonts/mojangles.otf?v=2') format('opentype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+* { box-sizing: border-box; }
+:root { color-scheme: dark; --bg: #191919; --text: #e6e6e6; --muted: #b5b5b5; --line: #383838; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.65 'Mojangles', Verdana, Geneva, sans-serif; }
+/* Apply the custom face explicitly to all visible text on this page. */
+body, main, .site-footer, h1, h2, h3, p, a, span, button, dialog { font-family: 'Mojangles', Verdana, Geneva, sans-serif; }
+main, .site-footer { width: min(820px, calc(100% - 48px)); margin: 0 auto; }
+main { padding: 52px 0 45px; }
+h1 { font-size: 32px; line-height: 1.2; font-weight: 600; margin: 0 0 5px; }
+h2 { font-size: 20px; margin: 0 0 10px; font-weight: 600; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+p { margin: 0 0 12px; color: var(--muted); }
+a { color: #a7c5df; text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.subtitle { color: #aaa; margin: 0; }
+.intro { padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+.about { margin: 28px 0 35px; }
+.project-list { display: grid; gap: 12px; margin-top: 17px; }
+.project-card { display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: 6px 15px; text-decoration: none; color: var(--text); padding: 19px 21px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: #202020; border-radius: 3px; transition: background .16s, border-color .16s; }
+.project-card:hover { background: #2a2a2a; border-color: var(--accent); }
+.project-card h3 { color: var(--accent); }
+.project-card p { font-size: 14px; margin: 0 0 9px; }
+.project-card .arrow { align-self: start; justify-self: end; color: #aaa; font-size: 19px; }
+.progress-label { font-size: 12px; color: #b7b7b7; }
+.progress-track { display: block; height: 4px; max-width: 180px; margin-top: 8px; background: #3b3b3b; border-radius: 3px; overflow: hidden; }
+.progress-fill { display: block; height: 100%; background: var(--accent); }
+.site-footer { border-top: 1px solid var(--line); padding: 17px 0 30px; font-size: 12px; color: #aaa; }
+.back { display: inline-block; margin-bottom: 27px; font-size: 13px; }
+.detail { --accent: #ddd; }
+.project-hero { border-top: 3px solid var(--accent); background: var(--panel); padding: 32px 26px 25px; }
+.project-hero h1 { color: var(--accent); font-size: clamp(30px, 5vw, 44px); margin: 5px 0 14px; }
+.project-hero p { color: #ddd; max-width: 640px; }
+.project-type { font-size: 12px; color: var(--accent); margin: 0; }
+.screenshot { margin: 20px 0 30px; border: 1px solid var(--line); background: #202020; position: relative; }
+.screenshot img { display: block; width: 100%; height: auto; }
+.screenshot img[hidden] { display: none; }
+.media-placeholder { min-height: 210px; aspect-ratio: 16/7; display: grid; place-content: center; text-align: center; padding: 20px; color: #aaa; font-size: 13px; }
+.media-placeholder[hidden] { display: none; }
+.detail-section { margin: 30px 0; }
+.feature { padding: 15px 0; border-top: 1px solid var(--line); }
+.feature h3 { color: var(--accent); font-size: 15px; }
+.feature p { margin: 0; }
+.project-meta { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 18px; font-size: 12px; color: #ddd; }
+.project-nav { display: flex; gap: 20px; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 19px; margin-top: 38px; font-size: 13px; }
+@media(max-width: 550px) { main,.site-footer { width: calc(100% - 32px); } main { padding-top: 30px; } h1 { font-size: 29px; } .project-card { padding: 15px; } .project-hero { padding: 23px 19px; } }
+@media(prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Cover images and project galleries */
+[hidden] { display: none !important; }
+.project-card.has-cover.cover-loaded { grid-template-columns: 180px minmax(0, 1fr) 20px; align-items: center; }
+.card-cover { width: 100%; aspect-ratio: 16/10; background: #181818; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+.card-cover .media-placeholder { min-height: 0; aspect-ratio: auto; font-size: 15px; font-weight: 600; color: var(--accent); padding: 12px; }
+.card-cover img { width: 100%; height: 100%; object-fit: contain; }
+.cover-media .media-placeholder { color: var(--accent); font-size: clamp(22px, 4vw, 38px); font-weight: 600; }
+.cover-media img { max-height: 520px; object-fit: contain; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gallery button, .gallery-link { display: block; width: 100%; padding: 0; background: #141414; border: 1px solid var(--line); cursor: zoom-in; }
+.gallery button:hover, .gallery button:focus-visible, .gallery-link:hover, .gallery-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gallery img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: contain; }
+.gallery video { display: block; width: 100%; min-width: 0; aspect-ratio: 16/10; object-fit: contain; background: #141414; border: 1px solid var(--line); }
+.gallery-empty { font-size: 14px; }
+.video-area { margin: 0 0 18px; }
+.video-area video, .video-area iframe { display: block; width: 100%; aspect-ratio: 16/9; background: #111; border: 1px solid var(--line); }
+.media-viewer { width: min(1200px, 94vw); max-width: 94vw; padding: 12px; background: #181818; color: #eee; border: 1px solid #555; }
+.media-viewer::backdrop { background: rgba(0,0,0,.88); }
+.media-viewer img { display: block; max-width: 100%; max-height: 76vh; margin: 10px auto 0; object-fit: contain; }
+.media-viewer button { display: block; margin-left: auto; padding: 7px 12px; font: inherit; background: #333; color: #fff; border: 1px solid #666; cursor: pointer; }
+@media(max-width: 600px) {
+  .project-card.has-cover.cover-loaded { grid-template-columns: minmax(0,1fr) 20px; }
+  .card-cover { grid-column: 1 / -1; max-height: 210px; aspect-ratio: 16/9; }
+  .gallery { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+<body class="">
+<main class="detail" style="--accent: #b8c99a; --panel: #273024;">
+<a class="back" href="index.html">← Back to portfolio</a>
+<header class="project-hero">
+<p class="project-type">Mod / Minecraft</p>
+<h1>FlashLightMod</h1>
+<p>A Minecraft mod introducing custom flashlight rendering, battery management and new blocks/mechanics.</p>
+<div class="project-meta"><span>Java · Fabric · Minecraft 1.20.1</span><span>Progress: Complete (100% done)</span></div>
+</header>
+<figure class="screenshot cover-media" data-cover="flashlight-mod" data-name="FlashLightMod">
+    <img src="images/flashlight-mod.jpeg" alt="FlashLightMod title artwork">
+</figure>
+<section class="detail-section">
+<h2>About the project</h2>
+<p>FlashLightMod adds a bunch of tools, items, and mechanics for Minecraft, the mod was made by me for an event I planned with my friends, in which one of us would be selected as "The Killer", one as the "Security Guard", and the rest as "Survivors". I decided to go the extra mile and make a mod to add certain features to make the game more atmospheric as well as to facilitate certain things.</p>
+</section>
+<section class="detail-section">
+<h2>Features &amp; systems</h2>
+<div class="feature"><h3>Flashlight rendering</h3><p>Custom flashlight beams (that work in multiplayer), battery-dependent dimming and low-battery flickering, plus a shake-powered flashlight.</p></div>
+<div class="feature"><h3>Security Doors</h3><p>Security doors that require their specific key card in order to open.</p></div>
+<div class="feature"><h3>Boards &amp; Crowbar</h3><p>Boarded Doors will not let the player open doors, in order to remove the boards, the player must interact with them using a new item: The "Crowbar".</p></div>
+<div class="feature"><h3>Ropes &amp; Anchors</h3><p>This new block, the "rope anchor" is placed down, holding a new item "rope" and interacting with the rope anchor, will cause the rope to extend by 3 blocks.</p></div>
+<div class="feature"><h3>Randomized Loot Pools</h3><p>My personal favorite feature! With a new block called the "Main Loot Chest," you can add items to a loot pool (up to 100 slots), then use another item, the "Chest Linker," to link or unlink storage containers by shift-right-clicking them, even across different dimensions. Using the /randomize command will randomly distribute the items from the loot pool across all linked containers without changing the original pool or duplicating items. Multiple loot pools can also be created, managed, and assigned using the /chestpool commands, allowing map creators to control which types of loot appear in specific areas. The system also supports modded items and storage containers, making it particularly useful for custom adventure maps and multiplayer survival experiences where loot locations change every round.</p></div>
+<div class="feature"><h3>Extra Items</h3><p>Batteries for your flashlight, bandages that heal the player, throwable rocks to stun the killer.</p></div>
+</section>
+<section aria-labelledby="media-heading" class="detail-section" data-gallery="flashlight-mod">
+<h2 id="media-heading">Gameplay Footage &amp; Screenshots</h2>
+<div class="video-area" hidden=""></div>
+<div class="gallery">
+    <a class="gallery-link" href="images/flashlight-mod-1.jpeg" data-first-screenshot>
+        <img src="images/flashlight-mod-1.jpeg" alt="FlashLightMod gameplay screenshot 1">
+    </a>
+</div>
+<p class="gallery-empty" hidden>Footage and screenshots coming soon.</p>
+</section><nav aria-label="Other projects" class="project-nav">
+<a href="canvas-forge.html">← CanvasForge</a>
+<a href="buzz-and-tumble.html">Buzz &amp; Tumble Rumble →</a>
+</nav>
+</main>
+<footer class="site-footer">Jonathan Hidalgo</footer>
+<script>
+// Report missing or rejected web fonts in the browser console.
+if (document.fonts) {
+    document.fonts.load('15px Mojangles', 'FlashLightMod').then(faces => {
+        if (!faces.length || faces.some(face => face.status !== 'loaded')) {
+            console.warn('Mojangles did not load. Check fonts/mojangles.otf in the published repository.');
+        } else {
+            console.info('Mojangles loaded successfully.');
+        }
+    }).catch(error => console.error('Mojangles could not load from fonts/mojangles.otf:', error));
+}
+/* Media settings: change screenshotCount to support more images, or add a YouTube ID.
+   See README.txt for filenames. No libraries or server are required. */
+const mediaSettings = {
+    'flashlight-mod':  { screenshotCount: 12, youtube: '' }
+};
+const extensions = ['jpeg', 'jpg', 'png', 'webp', 'JPEG', 'JPG', 'PNG', 'WEBP'];
+
+// Try JPEG, JPG, PNG and WebP, including uppercase extensions.
+async function findImage(base, description) {
+    for (const extension of extensions) {
+        const img = new Image();
+        img.alt = description;
+        const loaded = await new Promise(resolve => {
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(false);
+            img.src = `images/${base}.${extension}`;
+        });
+        if (loaded) return img;
+    }
+    return null;
+}
+
+// Use the real JPEGs already in the HTML, with other formats as a fallback.
+async function loadExistingImage(img, base) {
+    const loaded = img.complete ? img.naturalWidth > 0 : await new Promise(resolve => {
+        img.addEventListener('load', () => resolve(true), {once:true});
+        img.addEventListener('error', () => resolve(false), {once:true});
+    });
+    return loaded ? img : await findImage(base, img.alt);
+}
+
+document.querySelectorAll('[data-cover]').forEach(async element => {
+    const img = await loadExistingImage(element.querySelector('img'), element.dataset.cover);
+    if (img) {
+        element.replaceChildren(img);
+        element.hidden = false;
+    } else {
+        element.hidden = true;
+    }
+});
+
+function openImage(img) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'media-viewer';
+    dialog.setAttribute('aria-label', img.alt);
+    const close = document.createElement('button');
+    close.textContent = 'Close ×';
+    close.addEventListener('click', () => dialog.close());
+    dialog.append(close, img.cloneNode());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => dialog.remove());
+    document.body.append(dialog);
+    dialog.showModal();
+}
+
+document.querySelectorAll('[data-gallery]').forEach(section => {
+    const slug = section.dataset.gallery;
+    const settings = mediaSettings[slug];
+    if (!settings) return;
+    const grid = section.querySelector('.gallery');
+    const videoArea = section.querySelector('.video-area');
+    const empty = section.querySelector('.gallery-empty');
+    const name = document.querySelector('h1').textContent;
+    const showMedia = () => { empty.hidden = true; };
+    const updateEmpty = () => {
+        empty.hidden = !videoArea.hidden || !!grid.querySelector('a:not([hidden]), button:not([hidden]), video:not([hidden])');
+    };
+    const first = grid.querySelector('[data-first-screenshot]');
+    if (first) {
+        loadExistingImage(first.querySelector('img'), `${slug}-1`).then(img => {
+            if (!img) { first.remove(); updateEmpty(); return; }
+            first.replaceChildren(img);
+            first.href = img.src;
+            first.setAttribute('aria-label', `Enlarge ${img.alt}`);
+            first.addEventListener('click', event => { event.preventDefault(); openImage(img); });
+            showMedia();
+        });
+    }
+    // Keep gallery order stable, even if some files load faster than others.
+    const slots = Array.from({length: settings.screenshotCount - 1}, () => {
+        const slot = document.createElement('button');
+        slot.type = 'button';
+        slot.hidden = true;
+        grid.append(slot);
+        return slot;
+    });
+    slots.forEach(async (slot, i) => {
+        const img = await findImage(`${slug}-${i + 2}`, `${name} screenshot ${i + 2}`);
+        if (img) {
+            slot.append(img);
+            slot.setAttribute('aria-label', `Enlarge ${img.alt}`);
+            slot.addEventListener('click', () => openImage(img));
+            slot.hidden = false;
+            showMedia();
+            return;
+        }
+        // Numbered MP4s use the same images/ folder and gallery order.
+        const video = document.createElement('video');
+        video.controls = true;
+        video.preload = 'metadata';
+        video.playsInline = true;
+        video.setAttribute('aria-label', `${name} gameplay video ${i + 2}`);
+        video.hidden = true;
+        video.addEventListener('loadedmetadata', () => {
+            video.hidden = false;
+            showMedia();
+        }, {once: true});
+        video.addEventListener('error', () => {
+            video.remove();
+            updateEmpty();
+        }, {once: true});
+        slot.replaceWith(video);
+        video.src = `images/${slug}-${i + 2}.mp4`;
+    });
+    // Optional YouTube embed; otherwise automatically show an uploaded MP4.
+    if (/^[A-Za-z0-9_-]{11}$/.test(settings.youtube)) {
+        const frame = document.createElement('iframe');
+        frame.src = `https://www.youtube-nocookie.com/embed/${settings.youtube}`;
+        frame.title = `${name} demonstration`;
+        frame.loading = 'lazy';
+        frame.allowFullscreen = true;
+        frame.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
+        videoArea.append(frame);
+        videoArea.hidden = false;
+        showMedia();
+    } else {
+        const video = document.createElement('video');
+        video.controls = true;
+        video.preload = 'metadata';
+        video.playsInline = true;
+        video.setAttribute('aria-label', `${name} demonstration`);
+        video.addEventListener('loadedmetadata', () => {
+            videoArea.hidden = false;
+            showMedia();
+        }, {once:true});
+        video.addEventListener('error', () => { video.remove(); videoArea.hidden = true; updateEmpty(); }, {once:true});
+        videoArea.append(video);
+        video.src = `videos/${slug}-gameplay.mp4`;
+    }
+});
+
+</script>
+</body>
+</html>
