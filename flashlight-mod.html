@@ -73,6 +73,8 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 .gallery button:hover, .gallery button:focus-visible, .gallery-link:hover, .gallery-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .gallery img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: contain; }
 .gallery video { display: block; width: 100%; min-width: 0; aspect-ratio: 16/10; object-fit: contain; background: #141414; border: 1px solid var(--line); }
+.gallery-video-item { min-width: 0; align-self: start; }
+.gallery-video-item .video-error { font-size: 12px; padding: 8px 0; margin: 0; overflow-wrap: anywhere; }
 .gallery-empty { font-size: 14px; }
 .video-area { margin: 0 0 18px; }
 .video-area video, .video-area iframe { display: block; width: 100%; aspect-ratio: 16/9; background: #111; border: 1px solid var(--line); }
@@ -98,7 +100,7 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 <div class="project-meta"><span>Java · Fabric · Minecraft 1.20.1</span><span>Progress: Complete (100% done)</span></div>
 </header>
 <figure class="screenshot cover-media" data-cover="flashlight-mod" data-name="FlashLightMod">
-    <img src="images/flashlight-mod.jpeg" alt="FlashLightMod title artwork">
+    <img src="images/flashlight-mod.jpg" alt="FlashLightMod title artwork">
 </figure>
 <section class="detail-section">
 <h2>About the project</h2>
@@ -117,9 +119,13 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
 <h2 id="media-heading">Gameplay Footage &amp; Screenshots</h2>
 <div class="video-area" hidden=""></div>
 <div class="gallery">
-    <a class="gallery-link" href="images/flashlight-mod-1.jpeg" data-first-screenshot>
-        <img src="images/flashlight-mod-1.jpeg" alt="FlashLightMod gameplay screenshot 1">
+    <a class="gallery-link" href="images/flashlight-mod-1.jpg" data-first-screenshot>
+        <img src="images/flashlight-mod-1.jpg" alt="FlashLightMod gameplay screenshot 1">
     </a>
+    <div class="gallery-video-item" data-fixed-video>
+        <video controls playsinline preload="metadata" aria-label="FlashLightMod gameplay video 2" src="videos/flashlight-mod-2.mp4"></video>
+        <p class="video-error" hidden>Video could not be played. <a href="videos/flashlight-mod-2.mp4" target="_blank" rel="noopener">Open MP4 directly</a>. Check that GitHub Pages serves the file and that it uses a browser-compatible codec (H.264/AAC).</p>
+    </div>
 </div>
 <p class="gallery-empty" hidden>Footage and screenshots coming soon.</p>
 </section><nav aria-label="Other projects" class="project-nav">
@@ -204,7 +210,7 @@ document.querySelectorAll('[data-gallery]').forEach(section => {
     const name = document.querySelector('h1').textContent;
     const showMedia = () => { empty.hidden = true; };
     const updateEmpty = () => {
-        empty.hidden = !videoArea.hidden || !!grid.querySelector('a:not([hidden]), button:not([hidden]), video:not([hidden])');
+        empty.hidden = !videoArea.hidden || !!grid.querySelector('a.gallery-link:not([hidden]), button:not([hidden]), video:not([hidden])');
     };
     const first = grid.querySelector('[data-first-screenshot]');
     if (first) {
@@ -217,8 +223,21 @@ document.querySelectorAll('[data-gallery]').forEach(section => {
             showMedia();
         });
     }
-    // Keep gallery order stable, even if some files load faster than others.
-    const slots = Array.from({length: settings.screenshotCount - 1}, () => {
+    // The known video is always visible, including if loading or decoding fails.
+    const fixedVideo = grid.querySelector('[data-fixed-video] video');
+    if (fixedVideo) {
+        const errorMessage = grid.querySelector('[data-fixed-video] .video-error');
+        const reportError = () => {
+            errorMessage.hidden = false;
+            console.error('Could not play videos/flashlight-mod-2.mp4', fixedVideo.error);
+        };
+        fixedVideo.addEventListener('error', reportError);
+        fixedVideo.addEventListener('loadedmetadata', () => { errorMessage.hidden = true; });
+        if (fixedVideo.error) reportError();
+        showMedia();
+    }
+    // Slots 1 and 2 are explicitly defined in the HTML. Auto-detect 3–12.
+    const slots = Array.from({length: settings.screenshotCount - 2}, () => {
         const slot = document.createElement('button');
         slot.type = 'button';
         slot.hidden = true;
@@ -226,7 +245,7 @@ document.querySelectorAll('[data-gallery]').forEach(section => {
         return slot;
     });
     slots.forEach(async (slot, i) => {
-        const img = await findImage(`${slug}-${i + 2}`, `${name} screenshot ${i + 2}`);
+        const img = await findImage(`${slug}-${i + 3}`, `${name} screenshot ${i + 3}`);
         if (img) {
             slot.append(img);
             slot.setAttribute('aria-label', `Enlarge ${img.alt}`);
@@ -240,7 +259,7 @@ document.querySelectorAll('[data-gallery]').forEach(section => {
         video.controls = true;
         video.preload = 'metadata';
         video.playsInline = true;
-        video.setAttribute('aria-label', `${name} gameplay video ${i + 2}`);
+        video.setAttribute('aria-label', `${name} gameplay video ${i + 3}`);
         video.hidden = true;
         video.addEventListener('loadedmetadata', () => {
             video.hidden = false;
@@ -250,14 +269,14 @@ document.querySelectorAll('[data-gallery]').forEach(section => {
         video.addEventListener('error', () => {
             if (!triedImageFolder) {
                 triedImageFolder = true;
-                video.src = `images/${slug}-${i + 2}.mp4`;
+                video.src = `images/${slug}-${i + 3}.mp4`;
                 return;
             }
             video.remove();
             updateEmpty();
         });
         slot.replaceWith(video);
-        video.src = `videos/${slug}-${i + 2}.mp4`;
+        video.src = `videos/${slug}-${i + 3}.mp4`;
     });
     // Optional YouTube embed; otherwise automatically show an uploaded MP4.
     if (/^[A-Za-z0-9_-]{11}$/.test(settings.youtube)) {
