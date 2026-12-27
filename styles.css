@@ -1,0 +1,72 @@
+@font-face {
+  font-family: Mojangles;
+  src: url(fonts/mojangles.otf?v=2);
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  background: #191919;
+  color: #ddd;
+  font: 15px/1.65 Verdana, Geneva, sans-serif;
+  color-scheme: dark;
+}
+
+h1, h2, h3 { color: #fff; line-height: 1.3; }
+h1 { font-size: 28px; margin: 0 0 4px; }
+h2 { font-size: 20px; margin: 40px 0 12px; }
+h3 { font-size: 16px; margin: 24px 0 4px; }
+p { margin: 0 0 12px; }
+a { color: #a7c5df; text-underline-offset: 3px; }
+a:hover { color: #fff; }
+img, video { max-width: 100%; height: auto; }
+
+.meta { color: #aaa; font-size: 13px; }
+
+/* project list on the home page */
+.projects { list-style: none; margin: 0; padding: 0; }
+.projects li { display: flow-root; padding: 18px 0 8px; border-top: 1px solid #383838; }
+.projects h3 { font-size: 17px; margin: 0 0 4px; }
+.thumb { float: right; width: 190px; margin: 4px 0 12px 20px; }
+
+.cover { display: block; max-height: 520px; margin: 20px auto 24px; }
+
+/* screenshots */
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gallery a { cursor: zoom-in; }
+.gallery img, .gallery video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #111;
+}
+
+dialog { max-width: 94vw; padding: 12px; background: #191919; color: inherit; border: 1px solid #555; }
+dialog::backdrop { background: rgba(0, 0, 0, .85); }
+dialog form { text-align: right; margin-bottom: 10px; }
+dialog img { display: block; max-height: 80vh; width: auto; }
+button { font: inherit; }
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid #383838;
+}
+footer { margin-top: 32px; color: #888; font-size: 12px; }
+
+/* FlashLightMod uses the Minecraft font */
+.minecraft, .minecraft button { font-family: Mojangles, Verdana, sans-serif; }
+
+@media (max-width: 550px) {
+  .thumb { float: none; display: block; width: 100%; margin: 0 0 12px; }
+  .gallery { grid-template-columns: 1fr; }
+}
